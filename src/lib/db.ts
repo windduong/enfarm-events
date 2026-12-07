@@ -6,11 +6,13 @@ import type { EventInput, EventItem } from "./types";
 
 const DATA_DIR = path.join(process.cwd(), "data");
 const UPLOAD_DIR = path.join(process.cwd(), "public", "uploads");
+const DATA_UPLOAD_DIR = path.join(DATA_DIR, "uploads");
 const DB_PATH = path.join(DATA_DIR, "events.db");
 
 function ensureDirs() {
   fs.mkdirSync(DATA_DIR, { recursive: true });
   fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+  fs.mkdirSync(DATA_UPLOAD_DIR, { recursive: true });
 }
 
 function getDb() {
@@ -120,13 +122,19 @@ export function createEvent(input: EventInput): EventItem {
 }
 
 function removeUpload(imagePath: string) {
-  const filePath = path.join(
-    process.cwd(),
-    "public",
-    imagePath.replace(/^\//, ""),
-  );
-  if (filePath.startsWith(UPLOAD_DIR) && fs.existsSync(filePath)) {
-    fs.unlinkSync(filePath);
+  const relative = imagePath.replace(/^\/(?:api\/)?uploads\//, "");
+  const candidates = [
+    path.join(UPLOAD_DIR, relative),
+    path.join(DATA_UPLOAD_DIR, relative),
+  ];
+
+  for (const filePath of candidates) {
+    const allowed =
+      filePath.startsWith(UPLOAD_DIR + path.sep) ||
+      filePath.startsWith(DATA_UPLOAD_DIR + path.sep);
+    if (allowed && fs.existsSync(filePath)) {
+      fs.unlinkSync(filePath);
+    }
   }
 }
 
