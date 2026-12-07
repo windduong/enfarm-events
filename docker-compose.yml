@@ -1,0 +1,18 @@
+services:
+  enfarm-events:
+    build: .
+    container_name: enfarm-events
+    restart: unless-stopped
+    ports:
+      - "${EVENTS_PORT:-3020}:3000"
+    volumes:
+      - events_data:/app/data
+      - events_uploads:/app/public/uploads
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - HOSTNAME=0.0.0.0
+
+volumes:
+  events_data:
+  events_uploads:
