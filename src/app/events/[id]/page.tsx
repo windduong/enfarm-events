@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import { BackToTimeline } from "@/components/BackToTimeline";
 import { getEvent, getEventCover } from "@/lib/db";
 import { formatEventDate } from "@/lib/format";
 
@@ -24,9 +24,7 @@ export default async function EventDetailPage({ params }: Props) {
           <img src={cover} alt="" />
         ) : null}
         <div className="detail-hero-content">
-          <Link href="/#timeline" className="ghost-btn">
-            ← Về timeline
-          </Link>
+          <BackToTimeline />
           <h1>{event.title}</h1>
         </div>
       </section>

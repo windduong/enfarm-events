@@ -305,8 +305,11 @@ img {
   padding: 0.7rem 1.15rem;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.35);
+  background: transparent;
   color: white;
+  font: inherit;
   font-weight: 600;
+  cursor: pointer;
   transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
 }
 

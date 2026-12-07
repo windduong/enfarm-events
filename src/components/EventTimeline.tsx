@@ -9,6 +9,11 @@ import {
   formatTimelineMonth,
   getEventYear,
 } from "@/lib/format";
+import {
+  consumeTimelineScroll,
+  peekTimelineScroll,
+  rememberTimelineScroll,
+} from "@/lib/scroll-memory";
 
 type Props = {
   events: EventItem[];
@@ -40,6 +45,39 @@ export function EventTimeline({
     const root = rootRef.current;
     if (!root) return;
 
+    const saved = peekTimelineScroll();
+    const shouldRestore = Boolean(saved);
+
+    if (shouldRestore) {
+      root.querySelectorAll<HTMLElement>("[data-reveal]").forEach((item) => {
+        item.classList.add("is-visible");
+      });
+
+      const memory = consumeTimelineScroll();
+      const html = document.documentElement;
+      const previousBehavior = html.style.scrollBehavior;
+      html.style.scrollBehavior = "auto";
+
+      const restore = () => {
+        if (memory?.eventId) {
+          const target = document.getElementById(`event-${memory.eventId}`);
+          if (target) {
+            const top =
+              target.getBoundingClientRect().top + window.scrollY - 120;
+            window.scrollTo(0, Math.max(0, top));
+            html.style.scrollBehavior = previousBehavior;
+            return;
+          }
+        }
+
+        window.scrollTo(0, memory?.y ?? 0);
+        html.style.scrollBehavior = previousBehavior;
+      };
+
+      requestAnimationFrame(() => requestAnimationFrame(restore));
+      return;
+    }
+
     const items = root.querySelectorAll<HTMLElement>("[data-reveal]");
     const observer = new IntersectionObserver(
       (entries) => {
@@ -50,7 +88,7 @@ export function EventTimeline({
           }
         }
       },
-      { threshold: 0.01, rootMargin: "120px 0px 120px 0px" },
+      { threshold: 0.01, rootMargin: "120px 0px 120px 0px" }
     );
 
     items.forEach((item) => observer.observe(item));
@@ -89,6 +127,7 @@ export function EventTimeline({
               return (
                 <li
                   key={event.id}
+                  id={`event-${event.id}`}
                   className={`timeline-item side-${side}`}
                   data-reveal
                   style={
@@ -106,7 +145,12 @@ export function EventTimeline({
                     <span>{formatTimelineMonth(event.event_date)}</span>
                   </div>
 
-                  <Link href={`/events/${event.id}`} className="timeline-card">
+                  <Link
+                    href={`/events/${event.id}`}
+                    className="timeline-card"
+                    scroll={false}
+                    onClick={() => rememberTimelineScroll(event.id)}
+                  >
                     <div className="timeline-thumb">
                       {cover ? (
                         // eslint-disable-next-line @next/next/no-img-element
