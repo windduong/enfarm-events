@@ -88,7 +88,7 @@ export function EventTimeline({
           }
         }
       },
-      { threshold: 0.01, rootMargin: "120px 0px 120px 0px" }
+      { threshold: 0.01, rootMargin: "120px 0px 120px 0px" },
     );
 
     items.forEach((item) => observer.observe(item));
@@ -148,7 +148,6 @@ export function EventTimeline({
                   <Link
                     href={`/events/${event.id}`}
                     className="timeline-card"
-                    scroll={false}
                     onClick={() => rememberTimelineScroll(event.id)}
                   >
                     <div className="timeline-thumb">

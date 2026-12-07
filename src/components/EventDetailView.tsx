@@ -13,7 +13,7 @@ type Props = {
 export function EventDetailView({ event, cover }: Props) {
   const gallery = useMemo(() => {
     const list = [cover, ...event.images].filter((src): src is string =>
-      Boolean(src)
+      Boolean(src),
     );
     return Array.from(new Set(list));
   }, [cover, event.images]);
@@ -21,6 +21,10 @@ export function EventDetailView({ event, cover }: Props) {
   const thumbnails = event.images.length > 0 ? event.images : gallery.slice(1);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const activeSrc = activeIndex === null ? null : gallery[activeIndex];
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+  }, [event.id]);
 
   useEffect(() => {
     if (activeIndex === null) return;
@@ -32,7 +36,7 @@ export function EventDetailView({ event, cover }: Props) {
       }
       if (event.key === "ArrowRight") {
         setActiveIndex((index) =>
-          index === null ? index : (index + 1) % gallery.length
+          index === null ? index : (index + 1) % gallery.length,
         );
         return;
       }
@@ -40,7 +44,7 @@ export function EventDetailView({ event, cover }: Props) {
         setActiveIndex((index) =>
           index === null
             ? index
-            : (index - 1 + gallery.length) % gallery.length
+            : (index - 1 + gallery.length) % gallery.length,
         );
       }
     };
@@ -140,7 +144,7 @@ export function EventDetailView({ event, cover }: Props) {
                   className="lightbox-nav lightbox-prev"
                   onClick={() =>
                     setActiveIndex(
-                      (activeIndex - 1 + gallery.length) % gallery.length
+                      (activeIndex - 1 + gallery.length) % gallery.length,
                     )
                   }
                   aria-label="Ảnh trước"
