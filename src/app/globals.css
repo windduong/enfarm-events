@@ -1003,11 +1003,16 @@ img {
 
 .detail-hero-content {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   width: min(900px, calc(100% - 2rem));
   margin: 0 auto;
   padding: 5rem 0 2.5rem;
   animation: rise 700ms ease both;
+  pointer-events: none;
+}
+
+.detail-hero-content .ghost-btn {
+  pointer-events: auto;
 }
 
 .detail-hero-content h1 {
@@ -1043,6 +1048,17 @@ img {
   margin-top: 2rem;
 }
 
+.gallery-item {
+  display: block;
+  padding: 0;
+  border: none;
+  background: transparent;
+  border-radius: 0.9rem;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.gallery-item img,
 .gallery img {
   width: 100%;
   height: 220px;
@@ -1051,9 +1067,118 @@ img {
   transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms ease;
 }
 
+.gallery-item:hover img,
 .gallery img:hover {
   transform: translateY(-8px) scale(1.03) rotate(-0.4deg);
   box-shadow: 0 18px 36px rgba(18, 36, 25, 0.16);
+}
+
+.detail-hero-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: none;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(8, 18, 13, 0.88);
+  backdrop-filter: blur(10px);
+  animation: fade-in 180ms ease both;
+}
+
+.lightbox-inner {
+  position: relative;
+  width: min(1100px, 100%);
+  max-height: calc(100vh - 2rem);
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 0.75rem;
+}
+
+.lightbox-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 600;
+}
+
+.lightbox-toolbar p {
+  margin: 0;
+}
+
+.lightbox-close,
+.lightbox-nav {
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+  cursor: pointer;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.lightbox-close:hover,
+.lightbox-nav:hover {
+  background: rgba(255, 255, 255, 0.18);
+  transform: translateY(-1px);
+}
+
+.lightbox-close {
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 999px;
+  font-size: 1rem;
+}
+
+.lightbox-image {
+  width: 100%;
+  max-height: calc(100vh - 6rem);
+  object-fit: contain;
+  border-radius: 1rem;
+  background: rgba(0, 0, 0, 0.25);
+  animation: pop-in 220ms ease both;
+}
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 999px;
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.lightbox-prev {
+  left: 0.4rem;
+}
+
+.lightbox-next {
+  right: 0.4rem;
+}
+
+@media (max-width: 720px) {
+  .lightbox-nav {
+    top: auto;
+    bottom: 0.8rem;
+    transform: none;
+  }
+
+  .lightbox-prev {
+    left: calc(50% - 3.4rem);
+  }
+
+  .lightbox-next {
+    right: calc(50% - 3.4rem);
+  }
 }
 
 .back-link {

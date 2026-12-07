@@ -1,7 +1,6 @@
 import { notFound } from "next/navigation";
-import { BackToTimeline } from "@/components/BackToTimeline";
+import { EventDetailView } from "@/components/EventDetailView";
 import { getEvent, getEventCover } from "@/lib/db";
-import { formatEventDate } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 
@@ -13,46 +12,5 @@ export default async function EventDetailPage({ params }: Props) {
 
   if (!event) notFound();
 
-  const cover = getEventCover(event);
-  const gallery = event.images;
-
-  return (
-    <main>
-      <section className="detail-hero">
-        {cover ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={cover} alt="" />
-        ) : null}
-        <div className="detail-hero-content">
-          <BackToTimeline />
-          <h1>{event.title}</h1>
-        </div>
-      </section>
-
-      <section className="detail-body">
-        <p className="detail-meta">
-          {formatEventDate(event.event_date) || "Chưa có ngày"}
-          {event.location ? ` · ${event.location}` : ""}
-        </p>
-        <p className="detail-description">
-          {event.description || "Chưa có mô tả."}
-        </p>
-
-        {gallery.length > 0 && (
-          <div className="gallery">
-            {gallery.map((src, index) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                key={src}
-                src={src}
-                alt=""
-                style={{ animationDelay: `${index * 80}ms` }}
-                className="hero-anim"
-              />
-            ))}
-          </div>
-        )}
-      </section>
-    </main>
-  );
+  return <EventDetailView event={event} cover={getEventCover(event)} />;
 }
