@@ -33,7 +33,14 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <Link href="/" className="brand">
-        <span className="brand-mark" aria-hidden />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          className="brand-logo"
+          src="/brand/logo-single-green.svg"
+          alt="Enfarm"
+          width={32}
+          height={32}
+        />
         <span className="brand-text">Enfarm Events</span>
       </Link>
 
